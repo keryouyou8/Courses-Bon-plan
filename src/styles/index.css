@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/*
+ * Interface pensée pour une main, en magasin, avec un téléphone.
+ * Contrastes élevés, cibles tactiles larges, aucune action a deux doigts.
+ */
+@theme {
+  --color-fond: #0f1613;
+  --color-fond-carte: #16211c;
+  --color-fond-carte-haut: #1d2b24;
+  --color-bord: #27392f;
+  --color-texte: #eef4f0;
+  --color-texte-doux: #9db3a7;
+  --color-texte-faible: #6b8578;
+  --color-accent: #4ade80;
+  --color-accent-sombre: #16a34a;
+  --color-alerte: #f87171;
+  --color-attention: #fbbf24;
+  --color-info: #60a5fa;
+
+  --radius-carte: 1rem;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  background-color: var(--color-fond);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-fond);
+  color: var(--color-texte);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Le pouce doit toucher sans viser : 56 px minimum sur tout ce qui se coche. */
+.cible-tactile {
+  min-height: 3.5rem;
+}
+
+.zone-sure-bas {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+.zone-sure-haut {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

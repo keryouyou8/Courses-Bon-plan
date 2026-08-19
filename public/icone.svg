@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Courses et Bon Plan">
+  <rect width="512" height="512" rx="112" fill="#0f1613"/>
+  <!-- Le panier -->
+  <path d="M112 196h288l-30 196a40 40 0 0 1-40 34H182a40 40 0 0 1-40-34z"
+        fill="none" stroke="#4ade80" stroke-width="26" stroke-linejoin="round"/>
+  <!-- Les anses -->
+  <path d="M196 196v-24a60 60 0 0 1 120 0v24" fill="none" stroke="#4ade80"
+        stroke-width="26" stroke-linecap="round"/>
+  <!-- La feuille : le frais, le vivant -->
+  <path d="M256 268c34 0 62 26 62 60 0 34-28 60-62 60 0-34 0-86 0-120z"
+        fill="#16a34a"/>
+  <path d="M256 268c-34 0-62 26-62 60 0 34 28 60 62 60 0-34 0-86 0-120z"
+        fill="#4ade80"/>
+</svg>

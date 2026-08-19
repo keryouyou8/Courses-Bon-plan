@@ -1,0 +1,3 @@
+# Application personnelle, sans contenu destiné à l'indexation.
+User-agent: *
+Disallow: /

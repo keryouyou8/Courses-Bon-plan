@@ -1,0 +1,14 @@
+{
+  "_commentaire": "Termes qui disqualifient un produit. Recoupés avec ingredients_analysis_tags d'Open Food Facts quand la fiche existe. En cas de doute, l'app affiche « à vérifier » plutôt que de trancher.",
+  "termes": [
+    "porc", "porcin", "jambon", "lard", "lardon", "bacon", "saindoux",
+    "gélatine de porc", "gelatine de porc", "couenne", "chorizo", "saucisson",
+    "presure animale", "présure animale", "sanglier",
+    "vin", "bière", "biere", "rhum", "kirsch", "cognac", "alcool éthylique"
+  ],
+  "tagsOffDisqualifiants": ["en:non-vegetarian"],
+  "additifsDouteux": {
+    "_commentaire": "Origine animale possible : ni halal ni haram par défaut, à vérifier au cas par cas.",
+    "codes": ["e120", "e441", "e471", "e542", "e631", "e904"]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_commentaire": "Semaine de départ : elle tient dans les deux heures, couvre les repas et les collations, et ne fait pas reposer les protéines sur une seule source. Un test le vérifie (src/lib/recettes.test.ts). Le reste des recettes s'ajoute depuis l'onglet Recettes — l'ordonnanceur dira alors ce qu'il faut retirer en échange.",
+  "recettes": [
+    "poulet-roti-paprika-citron",
+    "legumes-rotis-saison",
+    "riz-complet-batch",
+    "dal-lentilles-corail",
+    "oeufs-durs-batch",
+    "cookies-avoine-banane-cacahuete",
+    "creme-cacao-fromage-blanc"
+  ],
+  "_roles": {
+    "poulet-roti-paprika-citron": "protéine animale principale, 4 repas",
+    "legumes-rotis-saison": "légumes de la semaine, même four que le poulet",
+    "riz-complet-batch": "base féculente des repas",
+    "dal-lentilles-corail": "protéine végétale, la moins chère du classement",
+    "oeufs-durs-batch": "protéine d'appoint, petits-déjeuners et creux",
+    "cookies-avoine-banane-cacahuete": "collation plaisir, sans sucre ajouté",
+    "creme-cacao-fromage-blanc": "dessert protéiné, aucune cuisson"
+  }
+}

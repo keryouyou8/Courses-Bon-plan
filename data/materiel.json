@@ -1,0 +1,7 @@
+{
+  "_commentaire": "Contraintes de la cuisine, utilisées par l'ordonnanceur. aConfirmer reste à true tant que l'équipement réel n'a pas été vérifié : l'app affiche l'avertissement correspondant.",
+  "fourNiveaux": 2,
+  "feux": 3,
+  "cuisiniers": 1,
+  "aConfirmer": true
+}

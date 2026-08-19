@@ -1,0 +1,253 @@
+{
+  "_source": "Ordres de grandeur de la table de composition nutritionnelle CIQUAL, ANSES (https://ciqual.anses.fr), Licence Ouverte.",
+  "_methode": "IMPORTANT — ces valeurs ont été transcrites, pas téléchargées : le réseau de l'environnement de développement bloque ciqual.anses.fr. Aucune n'a donc été recoupée avec la source officielle, et chacune porte verifie:false. L'app affiche « CIQUAL · à vérifier » partout où elles servent. Pour les valider : npx vite-node scripts/verifie-proteines.ts (recoupe avec l'API Open Food Facts), ou télécharger le fichier CIQUAL et corriger à la main. Une erreur de 1 à 2 g pour 100 g ne change pas l'ordre du classement protéine/euro, mais elle reste une erreur.",
+  "_unite": "grammes de protéines pour 100 g d'aliment, dans l'état décrit par le libellé",
+  "aliments": [
+    {
+      "cle": "oeufs",
+      "libelle": "Œuf cru, entier",
+      "proteines100g": 12.7,
+      "verifie": false
+    },
+    {
+      "cle": "oeuf",
+      "libelle": "Œuf cru, entier",
+      "proteines100g": 12.7,
+      "verifie": false
+    },
+    {
+      "cle": "cuisses de poulet",
+      "libelle": "Poulet, cuisse, chair et peau, crue",
+      "proteines100g": 18.5,
+      "verifie": false
+    },
+    {
+      "cle": "boeuf hache 5%",
+      "libelle": "Bœuf haché 5 % MG, cru",
+      "proteines100g": 21.0,
+      "verifie": false
+    },
+    {
+      "cle": "sardines videes",
+      "libelle": "Sardine, crue",
+      "proteines100g": 19.8,
+      "verifie": false
+    },
+    {
+      "cle": "lentilles corail",
+      "libelle": "Lentille corail, sèche",
+      "proteines100g": 24.6,
+      "verifie": false
+    },
+    {
+      "cle": "pois chiches cuits",
+      "libelle": "Pois chiche, cuit, égoutté",
+      "proteines100g": 7.2,
+      "verifie": false
+    },
+    {
+      "cle": "riz complet",
+      "libelle": "Riz complet, cru",
+      "proteines100g": 7.5,
+      "verifie": false
+    },
+    {
+      "cle": "tomate concassee",
+      "libelle": "Tomate concassée, conserve",
+      "proteines100g": 1.2,
+      "verifie": false
+    },
+    {
+      "cle": "carottes",
+      "libelle": "Carotte, crue",
+      "proteines100g": 0.6,
+      "verifie": false
+    },
+    {
+      "cle": "panais",
+      "libelle": "Panais, cru",
+      "proteines100g": 1.2,
+      "verifie": false
+    },
+    {
+      "cle": "oignon",
+      "libelle": "Oignon, cru",
+      "proteines100g": 1.2,
+      "verifie": false
+    },
+    {
+      "cle": "oignon rouge",
+      "libelle": "Oignon rouge, cru",
+      "proteines100g": 1.2,
+      "verifie": false
+    },
+    {
+      "cle": "tomate",
+      "libelle": "Tomate, crue",
+      "proteines100g": 0.8,
+      "verifie": false
+    },
+    {
+      "cle": "concombre",
+      "libelle": "Concombre, cru",
+      "proteines100g": 0.6,
+      "verifie": false
+    },
+    {
+      "cle": "citron",
+      "libelle": "Citron, pulpe, cru",
+      "proteines100g": 1.0,
+      "verifie": false
+    },
+    {
+      "cle": "persil plat",
+      "libelle": "Persil, frais",
+      "proteines100g": 3.0,
+      "verifie": false
+    },
+    {
+      "cle": "menthe fraiche",
+      "libelle": "Menthe, fraîche",
+      "proteines100g": 3.3,
+      "verifie": false
+    },
+    {
+      "cle": "ail",
+      "libelle": "Ail, cru",
+      "proteines100g": 6.0,
+      "verifie": false
+    },
+    {
+      "cle": "gingembre frais",
+      "libelle": "Gingembre, frais",
+      "proteines100g": 1.8,
+      "verifie": false
+    },
+    {
+      "cle": "huile d'olive",
+      "libelle": "Huile d'olive vierge extra",
+      "proteines100g": 0.0,
+      "verifie": false
+    },
+    {
+      "cle": "huile",
+      "libelle": "Huile végétale",
+      "proteines100g": 0.0,
+      "verifie": false
+    },
+    {
+      "cle": "skyr nature",
+      "libelle": "Skyr nature, 0 % MG",
+      "proteines100g": 10.5,
+      "verifie": false
+    },
+    {
+      "cle": "fromage blanc",
+      "libelle": "Fromage blanc nature, 0 % MG",
+      "proteines100g": 7.5,
+      "verifie": false
+    },
+    {
+      "cle": "flocons d'avoine",
+      "libelle": "Flocons d'avoine, crus",
+      "proteines100g": 13.0,
+      "verifie": false
+    },
+    {
+      "cle": "farine complete",
+      "libelle": "Farine de blé complète, T150",
+      "proteines100g": 12.0,
+      "verifie": false
+    },
+    {
+      "cle": "poudre d'amande",
+      "libelle": "Amande, en poudre",
+      "proteines100g": 21.0,
+      "verifie": false
+    },
+    {
+      "cle": "beurre de cacahuete",
+      "libelle": "Beurre de cacahuète, sans sucre ajouté",
+      "proteines100g": 25.0,
+      "verifie": false
+    },
+    {
+      "cle": "bananes",
+      "libelle": "Banane, mûre, pulpe",
+      "proteines100g": 1.1,
+      "verifie": false
+    },
+    {
+      "cle": "banane",
+      "libelle": "Banane, mûre, pulpe",
+      "proteines100g": 1.1,
+      "verifie": false
+    },
+    {
+      "cle": "chocolat noir 70%",
+      "libelle": "Chocolat noir à 70 % de cacao",
+      "proteines100g": 9.0,
+      "verifie": false
+    },
+    {
+      "cle": "cacao non sucre",
+      "libelle": "Cacao en poudre, non sucré, dégraissé",
+      "proteines100g": 20.0,
+      "verifie": false
+    },
+    {
+      "cle": "miel",
+      "libelle": "Miel",
+      "proteines100g": 0.4,
+      "verifie": false
+    },
+    {
+      "cle": "cannelle",
+      "libelle": "Cannelle, moulue",
+      "proteines100g": 4.0,
+      "verifie": false
+    },
+    {
+      "cle": "vanille",
+      "libelle": "Vanille, extrait",
+      "proteines100g": 0.1,
+      "verifie": false
+    },
+    {
+      "cle": "levure chimique",
+      "libelle": "Levure chimique",
+      "proteines100g": 0.0,
+      "verifie": false
+    },
+    {
+      "cle": "sel",
+      "libelle": "Sel de table",
+      "proteines100g": 0.0,
+      "verifie": false
+    },
+    {
+      "cle": "poivre",
+      "libelle": "Poivre noir, moulu",
+      "proteines100g": 10.0,
+      "verifie": false
+    },
+    {
+      "cle": "cumin",
+      "libelle": "Cumin, moulu",
+      "proteines100g": 18.0,
+      "verifie": false
+    },
+    {
+      "cle": "curcuma",
+      "libelle": "Curcuma, moulu",
+      "proteines100g": 8.0,
+      "verifie": false
+    },
+    {
+      "cle": "paprika fume",
+      "libelle": "Paprika, moulu",
+      "proteines100g": 14.0,
+      "verifie": false
+    }
+  ]
+}
