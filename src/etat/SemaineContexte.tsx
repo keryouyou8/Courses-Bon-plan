@@ -21,6 +21,7 @@ import { construitListe, type Article } from '../lib/courses'
 import { planifieSession, type Materiel, type Planning } from '../lib/ordonnanceur'
 import { chargeRecettes, tachesDe, type Recette } from '../lib/recettes'
 import {
+  REGLAGES,
   definitReglage,
   listeDeLaSemaine,
   reglage,
@@ -36,7 +37,7 @@ const MATERIEL: Materiel = {
   aConfirmer: materiel.aConfirmer,
 }
 
-const CLE_SELECTION = 'recettes-retenues'
+
 
 interface ValeurContexte {
   recettes: Recette[]
@@ -63,7 +64,7 @@ export function FournisseurSemaine({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void (async () => {
-      const sauvegardees = await reglage<string[]>(CLE_SELECTION)
+      const sauvegardees = await reglage<string[]>(REGLAGES.recettesRetenues)
       // Par défaut, une semaine qui tient réellement dans les deux heures.
       // Tout cocher forcerait l'ordonnanceur a sacrifier des recettes lui-même,
       // et il choisirait mal : il ne sait pas ce qui compte dans une assiette.
@@ -79,7 +80,7 @@ export function FournisseurSemaine({ children }: { children: ReactNode }) {
       const suivantes = actuelles.includes(slug)
         ? actuelles.filter((s) => s !== slug)
         : [...actuelles, slug]
-      void definitReglage(CLE_SELECTION, suivantes)
+      void definitReglage(REGLAGES.recettesRetenues, suivantes)
       return suivantes
     })
   }, [])
@@ -103,10 +104,15 @@ export function FournisseurSemaine({ children }: { children: ReactNode }) {
     const fusionnes: ArticleListe[] = articles.map((a, i) => ({
       id: a.id,
       semaine,
-      nom: a.nom,
+      nom: existants.get(a.id)?.remplaceA ? existants.get(a.id)!.nom : a.nom,
       quantiteTexte: a.quantiteTexte,
+      quantites: a.quantites,
       rayon: a.rayon,
       commerce: a.categorieCommerce,
+      controleHalal: a.controleHalal,
+      // Une substitution de saison décidée en magasin survit à la régénération
+      // de la liste : elle vaut pour la semaine, pas pour un affichage.
+      remplaceA: existants.get(a.id)?.remplaceA ?? null,
       coche: existants.get(a.id)?.coche ?? false,
       cocheLe: existants.get(a.id)?.cocheLe ?? null,
       ordre: i,

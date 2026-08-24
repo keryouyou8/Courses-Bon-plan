@@ -8,6 +8,7 @@
  */
 
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import type { Quantite } from './quantites'
 
 export interface PrixReleve {
   id: string
@@ -41,8 +42,14 @@ export interface ArticleListe {
   semaine: string
   nom: string
   quantiteTexte: string
+  /** Quantités par unité de base : c'est ce qui permet de chiffrer la ligne. */
+  quantites: Quantite[]
   rayon: string
   commerce: string
+  /** Viande fraîche dont l'abattage détermine le caractere halal. */
+  controleHalal: boolean
+  /** Ingrédient d'origine, quand l'article remplace un produit hors saison. */
+  remplaceA: string | null
   coche: boolean
   cocheLe: string | null
   ordre: number
@@ -147,6 +154,39 @@ export async function basculeArticle(id: string, coche: boolean): Promise<Articl
   return maj
 }
 
+/** Remplace un article par un équivalent de saison, en gardant la trace de l'original. */
+export async function substitueArticle(
+  id: string,
+  nouveauNom: string,
+): Promise<ArticleListe | null> {
+  const db = await base()
+  const article = await db.get('liste', id)
+  if (!article) return null
+  const maj: ArticleListe = {
+    ...article,
+    nom: nouveauNom,
+    remplaceA: article.remplaceA ?? article.nom,
+    synchronise: false,
+  }
+  await db.put('liste', maj)
+  return maj
+}
+
+/** Annule une substitution et revient à l'ingrédient de la recette. */
+export async function annuleSubstitution(id: string): Promise<ArticleListe | null> {
+  const db = await base()
+  const article = await db.get('liste', id)
+  if (!article?.remplaceA) return null
+  const maj: ArticleListe = {
+    ...article,
+    nom: article.remplaceA,
+    remplaceA: null,
+    synchronise: false,
+  }
+  await db.put('liste', maj)
+  return maj
+}
+
 export async function stock(): Promise<PortionStock[]> {
   const portions = await (await base()).getAll('congelo')
   return portions.sort((a, b) => a.cuisineLe.localeCompare(b.cuisineLe))
@@ -185,6 +225,17 @@ export async function journal(): Promise<EntreeJournal[]> {
 export async function videJournal(): Promise<void> {
   await (await base()).clear('journal')
 }
+
+/** Clés de réglage, regroupées pour ne pas les éparpiller en chaînes libres. */
+export const REGLAGES = {
+  recettesRetenues: 'recettes-retenues',
+  modeCourses: 'mode-courses',
+  magasinCourant: 'magasin-courant',
+  budgetHebdoCents: 'budget-hebdo-cents',
+  nbDiners: 'nb-diners',
+  minutesMaxParRecette: 'minutes-max-par-recette',
+  positionDomicile: 'position-domicile',
+} as const
 
 export async function reglage<T>(cle: string): Promise<T | undefined> {
   return (await base()).get('reglages', cle) as Promise<T | undefined>

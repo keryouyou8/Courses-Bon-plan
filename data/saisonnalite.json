@@ -1,0 +1,257 @@
+{
+  "_source": "Calendriers de saisonnalité des fruits et légumes en France.",
+  "_methode": "IMPORTANT — transcrit, pas téléchargé : le réseau de l'environnement de développement bloque les sources officielles. Chaque entrée porte verifie:false et l'app affiche la mention correspondante. À recouper avec le calendrier de l'ADEME (https://agirpourlatransition.ademe.fr) ou celui du ministère de l'Agriculture. Une liste `mois` vide signifie « disponible toute l'année » : produits de garde (oignon, ail), d'import régulier (banane, gingembre) ou cultivés en continu.",
+  "_roles": {
+    "legume-a-rotir": "interchangeables dans un plat rôti au four",
+    "legume-cru": "interchangeables en salade",
+    "aromate": "utilisés en petite quantité, disponibles toute l'année",
+    "fruit": "fruits frais"
+  },
+  "aliments": [
+    {
+      "cle": "carottes",
+      "libelle": "Carotte",
+      "role": "legume-a-rotir",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "panais",
+      "libelle": "Panais",
+      "role": "legume-a-rotir",
+      "mois": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "courge butternut",
+      "libelle": "Courge butternut",
+      "role": "legume-a-rotir",
+      "mois": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "patate douce",
+      "libelle": "Patate douce",
+      "role": "legume-a-rotir",
+      "mois": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "navet",
+      "libelle": "Navet",
+      "role": "legume-a-rotir",
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "poireau",
+      "libelle": "Poireau",
+      "role": "legume-a-rotir",
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "chou-fleur",
+      "libelle": "Chou-fleur",
+      "role": "legume-a-rotir",
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "courgettes",
+      "libelle": "Courgette",
+      "role": "legume-a-rotir",
+      "mois": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "poivron",
+      "libelle": "Poivron",
+      "role": "legume-a-rotir",
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "aubergine",
+      "libelle": "Aubergine",
+      "role": "legume-a-rotir",
+      "mois": [
+        7,
+        8,
+        9
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "brocoli",
+      "libelle": "Brocoli",
+      "role": "legume-a-rotir",
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "tomate",
+      "libelle": "Tomate",
+      "role": "legume-cru",
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "concombre",
+      "libelle": "Concombre",
+      "role": "legume-cru",
+      "mois": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "radis",
+      "libelle": "Radis",
+      "role": "legume-cru",
+      "mois": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "verifie": false
+    },
+    {
+      "cle": "oignon",
+      "libelle": "Oignon jaune",
+      "role": "aromate",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "oignon rouge",
+      "libelle": "Oignon rouge",
+      "role": "aromate",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "ail",
+      "libelle": "Ail",
+      "role": "aromate",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "gingembre frais",
+      "libelle": "Gingembre",
+      "role": "aromate",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "persil plat",
+      "libelle": "Persil plat",
+      "role": "aromate",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "menthe fraiche",
+      "libelle": "Menthe fraîche",
+      "role": "aromate",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "citron",
+      "libelle": "Citron",
+      "role": "fruit",
+      "mois": [],
+      "verifie": false
+    },
+    {
+      "cle": "bananes",
+      "libelle": "Banane",
+      "role": "fruit",
+      "mois": [],
+      "verifie": false
+    }
+  ]
+}

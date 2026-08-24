@@ -1,14 +1,64 @@
 {
   "_commentaire": "Termes qui disqualifient un produit. Recoupés avec ingredients_analysis_tags d'Open Food Facts quand la fiche existe. En cas de doute, l'app affiche « à vérifier » plutôt que de trancher.",
   "termes": [
-    "porc", "porcin", "jambon", "lard", "lardon", "bacon", "saindoux",
-    "gélatine de porc", "gelatine de porc", "couenne", "chorizo", "saucisson",
-    "presure animale", "présure animale", "sanglier",
-    "vin", "bière", "biere", "rhum", "kirsch", "cognac", "alcool éthylique"
+    "porc",
+    "porcin",
+    "jambon",
+    "lard",
+    "lardon",
+    "bacon",
+    "saindoux",
+    "gélatine de porc",
+    "gelatine de porc",
+    "couenne",
+    "chorizo",
+    "saucisson",
+    "presure animale",
+    "présure animale",
+    "sanglier",
+    "vin",
+    "bière",
+    "biere",
+    "rhum",
+    "kirsch",
+    "cognac",
+    "alcool éthylique"
   ],
-  "tagsOffDisqualifiants": ["en:non-vegetarian"],
+  "tagsOffDisqualifiants": [
+    "en:non-vegetarian"
+  ],
   "additifsDouteux": {
     "_commentaire": "Origine animale possible : ni halal ni haram par défaut, à vérifier au cas par cas.",
-    "codes": ["e120", "e441", "e471", "e542", "e631", "e904"]
+    "codes": [
+      "e120",
+      "e441",
+      "e471",
+      "e542",
+      "e631",
+      "e904"
+    ]
+  },
+  "viandesAControler": {
+    "_commentaire": "Ingrédients de viande fraîche dont l'abattage détermine le caractère halal. En supermarché généraliste, la réponse est non par défaut : l'app prévient sur l'article, avant la caisse. Aucune alerte si le magasin choisi est une boucherie halal confirmée.",
+    "termes": [
+      "poulet",
+      "volaille",
+      "dinde",
+      "poule",
+      "canard",
+      "boeuf",
+      "bœuf",
+      "veau",
+      "agneau",
+      "mouton",
+      "steak",
+      "viande hachee",
+      "viande hachée",
+      "escalope",
+      "rôti",
+      "roti",
+      "merguez",
+      "brochette"
+    ]
   }
 }

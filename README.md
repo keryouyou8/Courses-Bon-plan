@@ -11,7 +11,7 @@ téléphone et fonctionne sans réseau, y compris au sous-sol d'un supermarché.
 
 | Écran | Ce qu'on y fait |
 |---|---|
-| **Courses** | La liste, préparée automatiquement depuis le menu de la semaine. Un appui pleine largeur pour retirer ce qui est dans le caddie, annulation possible, regroupement par commerce. |
+| **Courses** | La liste, préparée automatiquement depuis le menu de la semaine. Un appui pleine largeur pour retirer ce qui est dans le caddie, annulation possible. Deux modes : **tournée** (primeur, boucherie, supermarché) ou **un seul magasin**, qui range la liste dans l'ordre des rayons. Signale les produits hors saison avec leur remplaçant, et les viandes qui ne sont pas halal dans une grande surface. |
 | **Session** | La séance de *batch cooking* minutée : les cuissons tournent en parallele, les gestes se glissent dans les fenêtres passives. Si ça déborde des deux heures, l'app retire une recette **et dit laquelle et pourquoi**. |
 | **Bons plans** | *Quand* acheter (jours de marché, créneau de fin de marché), *où* (commerces OpenStreetMap autour de chez soi, sur carte), et *quoi en priorité* (classement € / 100 g de protéines). |
 | **Recettes** | Douze recettes, dont quatre goûters protéinés. Cocher une recette met a jour le planning **et** la liste. |
@@ -21,12 +21,26 @@ téléphone et fonctionne sans réseau, y compris au sous-sol d'un supermarché.
 ## Le principe : aucun chiffre sans source
 
 Chaque valeur affichée porte sa provenance — Open Prices, Open Food Facts,
-CIQUAL, un ticket de caisse, un relevé a la main, ou « à renseigner ». Aucun
+CIQUAL, un ticket de caisse, un relevé à la main, ou « à renseigner ». Aucun
 prix n'est estimé.
 
 **L'application démarre donc avec la colonne prix vide.** Elle se remplit en
 scannant, en photographiant des tickets, ou depuis Open Prices. C'est délibéré :
 un prix deviné serait faux, et fausserait tout ce qui en dépend.
+
+Le budget suit la même règle, par paliers de **couverture** — la part des
+articles dont on connaît le prix :
+
+| Couverture | Ce que l'app affiche |
+|---|---|
+| moins de 50 % | aucun total, et une invitation à photographier le ticket |
+| 50 à 90 % | un total partiel, avec le nombre de lignes non chiffrées |
+| plus de 90 % | le total, et la comparaison au budget visé |
+
+C'est la différence assumée avec les applications payantes du même genre :
+elles achètent une base de prix des enseignes et donnent un montant approché dès
+le premier passage. Ici le montant est vide au premier passage, et juste au
+troisième — parce qu'il vient de tes tickets.
 
 ## Démarrer
 
@@ -34,7 +48,7 @@ un prix deviné serait faux, et fausserait tout ce qui en dépend.
 npm install
 npm run dev          # développement
 npm run build        # build de production dans dist/
-npm test             # 92 tests
+npm test             # 129 tests
 npm run apercu       # affiche le planning de la session dans le terminal
 ```
 

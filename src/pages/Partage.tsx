@@ -19,6 +19,7 @@ import { extraitEan, extraitUrl } from '../lib/ean'
 import { chercheProduit, type Produit } from '../lib/openFoodFacts'
 import { litTicket, type Ticket } from '../lib/ocrTicket'
 import { demarreScan, type Scan } from '../lib/scanEan'
+import { proteinesDe } from '../lib/nutritionLocale'
 import { eanDepuisUrl, estConfigure } from '../lib/supabase'
 import { enregistrePrix, enregistreProduit, journalise } from '../lib/stockageLocal'
 
@@ -262,12 +263,23 @@ const LIBELLES_HALAL: Record<Produit['halal'], string> = {
 }
 
 function ResultatTicket({ ticket }: { ticket: Ticket }) {
+  // Un montant sans quantité ne se ramène pas au kilo, donc n'entre pas dans le
+  // classement protéine/€. On ne demande la quantité que pour les lignes qui y
+  // servent vraiment : trois ou quatre par ticket, pas trente.
+  const [quantites, setQuantites] = useState<Record<number, string>>({})
+  const [unites, setUnites] = useState<Record<number, 'g' | 'ml' | 'piece'>>({})
   const [enregistres, setEnregistres] = useState(false)
+
+  const utiles = ticket.lignes
+    .map((ligne, index) => ({ ligne, index }))
+    .filter(({ ligne }) => proteinesDe(ligne.libelle).valeur !== null)
 
   async function enregistre() {
     const aujourdhui = new Date().toISOString().slice(0, 10)
     const ticketId = crypto.randomUUID()
-    for (const ligne of ticket.lignes) {
+    for (const [index, ligne] of ticket.lignes.entries()) {
+      const saisie = Number.parseFloat((quantites[index] ?? '').replace(',', '.'))
+      const quantite = Number.isFinite(saisie) && saisie > 0 ? saisie : null
       await enregistrePrix({
         id: crypto.randomUUID(),
         ean: null,
@@ -275,8 +287,8 @@ function ResultatTicket({ ticket }: { ticket: Ticket }) {
         magasinOsmId: null,
         magasinNom: ticket.magasin,
         montantCents: ligne.montantCents,
-        quantite: null,
-        unite: null,
+        quantite,
+        unite: quantite === null ? null : (unites[index] ?? 'g'),
         enPromotion: false,
         provenance: 'ticket',
         ticketId,
@@ -293,6 +305,7 @@ function ResultatTicket({ ticket }: { ticket: Ticket }) {
       <p className="text-xs text-texte-faible">
         {ticket.magasin ?? 'enseigne non reconnue'} · {ticket.lignes.length} lignes
       </p>
+
       <ul className="mt-3 space-y-1 text-sm">
         {ticket.lignes.map((l, i) => (
           <li key={`${l.libelle}-${i}`} className="flex justify-between gap-3">
@@ -303,10 +316,48 @@ function ResultatTicket({ ticket }: { ticket: Ticket }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-texte-faible">
-        Il manque la quantité pour ramener ces prix au kilo : complète-la depuis le classement
-        protéine/€ pour qu’ils y entrent.
-      </p>
+
+      {utiles.length > 0 && (
+        <div className="mt-4 border-t border-bord pt-3">
+          <p className="text-xs text-texte-doux">
+            Renseigne la quantité de ces {utiles.length} ligne{utiles.length > 1 ? 's' : ''} : c’est
+            ce qui les fait entrer dans le classement protéine/€.
+          </p>
+          <ul className="mt-2 space-y-2">
+            {utiles.map(({ ligne, index }) => (
+              <li key={index} className="flex items-center gap-2">
+                <span className="min-w-0 flex-1 truncate text-sm">{ligne.libelle}</span>
+                <input
+                  value={quantites[index] ?? ''}
+                  onChange={(e) =>
+                    setQuantites((q) => ({ ...q, [index]: e.target.value }))
+                  }
+                  inputMode="decimal"
+                  placeholder="0"
+                  aria-label={`Quantité pour ${ligne.libelle}`}
+                  className="w-20 rounded-lg border border-bord bg-fond px-2 py-2 text-right text-base outline-none focus:border-accent"
+                />
+                <select
+                  value={unites[index] ?? 'g'}
+                  onChange={(e) =>
+                    setUnites((u) => ({
+                      ...u,
+                      [index]: e.target.value as 'g' | 'ml' | 'piece',
+                    }))
+                  }
+                  aria-label={`Unité pour ${ligne.libelle}`}
+                  className="rounded-lg border border-bord bg-fond px-2 py-2 text-sm outline-none"
+                >
+                  <option value="g">g</option>
+                  <option value="ml">ml</option>
+                  <option value="piece">pièce</option>
+                </select>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <button
         type="button"
         onClick={() => void enregistre()}

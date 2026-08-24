@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { construitListe, parCommerce, quantitesDe } from './courses'
+import { ORDRE_RAYONS, construitListe, estViandeAControler, parCommerce, parRayon, quantitesDe } from './courses'
 import { litRecette } from './recettes'
 
 function charge(slug: string) {
@@ -77,5 +77,60 @@ describe('construitListe', () => {
     })
     expect(quantites).toHaveLength(2)
     expect(quantites.map((q) => q.unite).sort()).toEqual(['ml', 'piece'])
+  })
+})
+
+describe('parRayon — le mode « un seul magasin »', () => {
+  const semaine = () =>
+    construitListe(
+      readdirSync('recipes')
+        .filter((f) => f.endsWith('.cook'))
+        .map((f) => ({ recette: charge(f.replace(/\.cook$/, '')) })),
+    )
+
+  it('rend les rayons dans l’ordre de traversée du magasin', () => {
+    const rayons = [...parRayon(semaine()).keys()].map((r) => r.toLowerCase())
+    const attendus = ORDRE_RAYONS.filter((r) => rayons.includes(r))
+    expect(rayons.slice(0, attendus.length)).toEqual(attendus)
+  })
+
+  it('commence par le frais et finit par le sec', () => {
+    const rayons = [...parRayon(semaine()).keys()].map((r) => r.toLowerCase())
+    expect(rayons.indexOf('fruits et légumes')).toBeLessThan(rayons.indexOf('épicerie sèche'))
+  })
+
+  it('ne perd aucun article, même d’un rayon non listé', () => {
+    const articles = semaine()
+    const regroupes = [...parRayon(articles).values()].flat()
+    expect(regroupes).toHaveLength(articles.length)
+  })
+
+  it('n’invente pas de rayon vide', () => {
+    for (const items of parRayon(semaine()).values()) {
+      expect(items.length).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('contrôle halal sur l’article', () => {
+  it('marque la viande fraîche, et elle seule', () => {
+    const articles = construitListe([
+      { recette: charge('poulet-roti-paprika-citron') },
+      { recette: charge('riz-complet-batch') },
+    ])
+    const marques = articles.filter((a) => a.controleHalal).map((a) => a.nom)
+    expect(marques).toEqual(['cuisses de poulet'])
+  })
+
+  it('reconnaît les viandes quel que soit le libellé', () => {
+    expect(estViandeAControler('cuisses de poulet')).toBe(true)
+    expect(estViandeAControler('bœuf haché 5%')).toBe(true)
+    expect(estViandeAControler('escalope de dinde')).toBe(true)
+  })
+
+  it('ne marque ni le poisson ni les œufs, qui ne posent pas la question', () => {
+    expect(estViandeAControler('sardines vidées')).toBe(false)
+    expect(estViandeAControler('œufs')).toBe(false)
+    expect(estViandeAControler('lentilles corail')).toBe(false)
   })
 })
